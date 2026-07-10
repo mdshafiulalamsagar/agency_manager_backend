@@ -7,7 +7,6 @@ class User(AbstractUser):
     Extends Django's AbstractUser to include role-based access control.
     """
     
-    # Define role choices for the system
     ROLE_CHOICES = (
         ('SUPER_ADMIN', 'Super Admin'),
         ('COMPANY_ADMIN', 'Company Admin'),
@@ -15,10 +14,18 @@ class User(AbstractUser):
         ('CLIENT', 'Client'),
     )
 
-    # Additional fields
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='CLIENT')
     phone_number = models.CharField(max_length=15, blank=True, null=True)
     is_verified = models.BooleanField(default=False)
+    
+    # New Field added for Multi-tenancy
+    company = models.ForeignKey(
+        'companies.Company', 
+        on_delete=models.CASCADE, 
+        null=True, 
+        blank=True, 
+        related_name='users'
+    )
 
     def __str__(self):
         return f"{self.username} - {self.get_role_display()}"
