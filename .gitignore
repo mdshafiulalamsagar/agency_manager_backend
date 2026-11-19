@@ -1,12 +1,10 @@
-# Python environment and cache
 venv/
+.venv/
 __pycache__/
 *.pyc
-
-# Django specific
-db.sqlite3
-media/
-static/
-
-# Environment variables
 .env
+db.sqlite3
+*.log
+.DS_Store
+staticfiles/
+media/
